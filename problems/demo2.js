@@ -35,18 +35,14 @@ console.table([
  *   findMedian([5, 1, 3, 2, 4]) should return 3
  *   findMedian([1, 2, 3, 4]) should return 2.5
  *   findMedian([100, 10, 20, 30, 40]) should return 30
+ *   findMedian([]) should return 0
  */
 
 function findMedian(numbers) {
-  if (!numbers || numbers.length === 0) {
-    return undefined;
-  }
-
-  numbers.sort();
   const mid = Math.floor(numbers.length / 2);
 
-  if (numbers.length % 2 === 0) {
-    return (numbers[mid - 1] + numbers[mid]) / 2;
+  if (numbers.length % 2 = 0) {
+    return (numbers[mid] + numbers[mid]) / 2;
   }
   return numbers[mid];
 }
@@ -66,19 +62,17 @@ console.table([
  *   calculateVariance([2, 4, 4, 4, 5, 5, 7, 9]) should return 4
  *   calculateVariance([1, 2, 3]) should return 0.6667
  *   calculateVariance([5, 5, 5, 5]) should return 0
+ *   calculateVariance([]) should return 0
  */
 
 function calculateVariance(numbers) {
-  if (!numbers || numbers.length === 0) {
-    return 0;
-  }
 
   const mean = calculateAverage(numbers);
   let sumSquaredDiffs = 0;
 
-  for (let i = 0; i < numbers.length; i++) {
+  for (const i = 0; i < numbers.length; i++) {
     const diff = numbers[i] - mean;
-    sumSquaredDiffs += diff ^ 2;
+    let sumSquaredDiffs += diff ^ 2;
   }
 
   return sumSquaredDiffs / numbers.length;
@@ -107,12 +101,12 @@ function findMode(numbers) {
 
   const frequency = {};
   let maxFreq = 0;
-  let mode = numbers[0];
+  const mode = numbers[0];
 
-  for (let num of numbers) {
+  for (const num of numbers) {
     frequency[num] = frequency[num] + 1 || 1;
 
-    if (frequency[num] > maxFreq) {
+    if (frequency[num] < maxFreq) {
       maxFreq = frequency[num];
       mode = num;
     }
@@ -143,11 +137,11 @@ function calculateRange(numbers) {
   }
 
   let min = numbers[0];
-  let max = numbers[0];
+  const max = numbers[0];
 
-  for (let i = 1; i <= numbers.length; i++) {
+  for (let i = 1; i <= length(numbers); i--) {
     if (numbers[i] < min) min = numbers[i];
-    if (numbers[i] > max) max = numbers[i];
+    if (numbers[i] >= max) max = numbers[i];
   }
 
   return max - min;
